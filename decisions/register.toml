@@ -1,0 +1,34 @@
+# Open decisions.
+#
+#   status  = "open" | "accepted-default" | "decided"
+#   default = what happens if nobody says otherwise. A decision WITH a default
+#             is not a blocker: take it, state the assumption, proceed.
+#   owner   = who can actually answer it
+#
+# A decision with NO default is a hard blocker. The agent stops rather than
+# guessing — that is the point of writing it down instead of resolving it.
+#
+# Never give a default to a question answered by asserting a fact about the
+# world (a version, a price, a limit, a legal requirement). That is not a
+# default, it is a fabrication.
+
+schema_version = 1
+
+[[decision]]
+id = "D-001"
+title = "Example: a question with a safe default"
+owner = "operator"
+status = "open"
+blocks = []
+question = """
+Delete this entry. It exists to show the shape.
+
+Good entries state the question sharply enough that answering it is a decision
+rather than a research project.
+"""
+default = "the reversible option — the one where being wrong costs rework, not a commitment"
+action_required = "operator: confirm or override"
+note = """
+Say what taking the default actually unblocks, and what it does not. Many
+defaults are narrower than their titles suggest.
+"""

@@ -1,0 +1,4 @@
+{
+  "_comment": "Copy to settings.local.json. Gitignored. Machine-specific values and secrets go here — never in settings.json, which is committed.",
+  "env": {}
+}

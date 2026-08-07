@@ -1,0 +1,14 @@
+{
+  "description": "Durable cron list. Claude Code crons are session-only and expire after seven days; session startup recreates every enabled job from this file. Everything ships disabled — see the agent-channels skill.",
+  "schema_version": 1,
+  "crons": [
+    {
+      "id": "example-digest",
+      "name": "Example: a reporting job",
+      "cron": "0 9 * * 1",
+      "prompt": "Summarise what changed last week. Report only; change nothing.",
+      "enabled": false,
+      "note": "Reporting is the safe kind of scheduled job. Nothing here should commit, push, publish, or spend money — a registry read on startup will recreate whatever it finds, unattended."
+    }
+  ]
+}

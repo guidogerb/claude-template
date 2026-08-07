@@ -1,0 +1,24 @@
+# The context tree cannot go red on its own: a skill that stopped loading, a
+# hook that stopped running, and a directory nothing reads all look like working
+# configuration. This is the only thing that notices.
+name: context
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint the context tree
+        run: python3 scripts/doctor.py --strict
+
+      - name: Assert the guard still blocks
+        run: bash .claude/hooks/guard-selftest.sh

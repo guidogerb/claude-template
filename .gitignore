@@ -1,0 +1,35 @@
+# Claude Code — machine-local, may hold secrets
+.claude/settings.local.json
+**/.claude/settings.local.json
+.claude/hooks/*.log
+
+# Agent channel state: bot tokens and allow lists.
+# Secret scanners do not match bot tokens, so these rules are the only thing
+# between a token and your remote.
+**/.claude/telegram/
+**/.claude/discord/
+agents/*/memory/
+!agents/*/memory/.gitkeep
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Secrets
+*.pem
+*.key
+!**/testdata/*.key
+credentials
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Build
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+build/
